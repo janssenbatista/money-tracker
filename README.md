@@ -1,6 +1,6 @@
 # 💸 Money Tracker
 
-Aplicação web para controle financeiro pessoal. Permite que usuários se cadastrem, façam login e acompanhem suas finanças de forma simples e organizada.
+Aplicação web para controle financeiro pessoal. Acompanhem suas finanças de forma simples e organizada.
 
 ## Tecnologias
 
@@ -103,7 +103,7 @@ O servidor de desenvolvimento estará disponível em `http://localhost:5173`.
 
 ## Rotas
 
-| Rota         | Acesso      | Descrição                  |
-| ------------ | ----------- | -------------------------- |
-| `/login`     | Público     | Página de login e cadastro |
-| `/dashboard` | Autenticado | Página principal do app    |
+| Rota         | Acesso      | Descrição               |
+| ------------ | ----------- | ----------------------- |
+| `/login`     | Público     | Página de login         |
+| `/dashboard` | Autenticado | Página principal do app |
