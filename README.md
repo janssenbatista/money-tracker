@@ -1,73 +1,109 @@
-# React + TypeScript + Vite
+# 💸 Money Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação web para controle financeiro pessoal. Acompanhem suas finanças de forma simples e organizada.
 
-Currently, two official plugins are available:
+## Tecnologias
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Camada         | Tecnologia                                                                                                             |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Framework      | [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)                                         |
+| Build          | [Vite](https://vite.dev/)                                                                                              |
+| Roteamento     | [React Router v7](https://reactrouter.com/)                                                                            |
+| UI             | [Radix UI Themes](https://www.radix-ui.com/themes/docs/overview/getting-started) + [Lucide React](https://lucide.dev/) |
+| Backend / Auth | [Supabase](https://supabase.com/)                                                                                      |
+| Qualidade      | ESLint + Prettier                                                                                                      |
 
-## React Compiler
+## Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- ✅ Autenticação com e-mail e senha via Supabase
+- ✅ Login social com Google (OAuth)
+- ✅ Rotas protegidas — redireciona para `/login` se não autenticado
+- ✅ Redireciona usuários já logados para `/dashboard` ao acessar `/login`
+- ✅ Tema claro/escuro persistido via `localStorage`
 
-## Expanding the ESLint configuration
+## Estrutura do projeto
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── components/
+│   ├── PrivateRoute.tsx   # Protege rotas autenticadas
+│   └── PublicRoute.tsx    # Bloqueia acesso de usuários já logados
+├── contexts/
+│   ├── AuthContext.tsx    # Definição do contexto de autenticação
+│   └── AuthProvider.tsx   # Provider com integração ao Supabase
+├── hooks/
+│   └── useAuth.ts         # Hook para consumir o AuthContext
+├── lib/
+│   └── supabase.ts        # Instância do cliente Supabase
+├── pages/
+│   ├── DashboardPage.tsx  # Página principal (autenticada)
+│   └── LoginPage.tsx      # Página de login/cadastro
+├── App.tsx                # Definição das rotas
+└── main.tsx               # Ponto de entrada da aplicação
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Pré-requisitos
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- [Node.js](https://nodejs.org/) v18+
+- Uma conta e projeto no [Supabase](https://supabase.com/)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Configuração
+
+1. **Clone o repositório:**
+
+   ```bash
+   git clone <url-do-repositorio>
+   cd money-tracker
+   ```
+
+2. **Instale as dependências:**
+
+   ```bash
+   npm install
+   ```
+
+3. **Configure as variáveis de ambiente:**
+
+   Crie um arquivo `.env` na raiz do projeto com as chaves do seu projeto Supabase:
+
+   ```env
+   VITE_SUPABASE_URL=https://<seu-projeto>.supabase.co
+   VITE_SUPABASE_ANON_KEY=<sua-anon-key>
+   ```
+
+   As credenciais estão disponíveis em **Project Settings → API** no painel do Supabase.
+
+4. **(Opcional) Configure o login com Google:**
+
+   No painel do Supabase, acesse **Authentication → Providers → Google** e ative o provedor OAuth com suas credenciais do Google Cloud Console. Adicione `<sua-url>/dashboard` como URL de redirecionamento autorizada.
+
+## Execução
+
+```bash
+# Iniciar o servidor de desenvolvimento
+npm run dev
+
+# Verificar tipos TypeScript
+npx tsc --noEmit
+
+# Lint
+npm run lint
+
+# Formatar código
+npm run format
+
+# Gerar build de produção
+npm run build
+
+# Visualizar build de produção localmente
+npm run preview
 ```
+
+O servidor de desenvolvimento estará disponível em `http://localhost:5173`.
+
+## Rotas
+
+| Rota         | Acesso      | Descrição               |
+| ------------ | ----------- | ----------------------- |
+| `/login`     | Público     | Página de login         |
+| `/dashboard` | Autenticado | Página principal do app |

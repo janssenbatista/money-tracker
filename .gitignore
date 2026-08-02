@@ -23,3 +23,5 @@ pnpm*
 *.njsproj
 *.sln
 *.sw?
+
+.env
