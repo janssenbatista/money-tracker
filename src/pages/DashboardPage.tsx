@@ -10,7 +10,7 @@ export default function DashboardPage() {
       gap="2"
       justify="center"
       align="center"
-      height="100dvh"
+      style={{ height: '100dvh' }}
     >
       <Heading as="h1" weight="bold">
         Dashboard
