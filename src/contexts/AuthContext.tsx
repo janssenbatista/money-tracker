@@ -13,6 +13,7 @@ export interface AuthContextValue {
   signUp: (
     email: string,
     password: string,
+    name?: string,
   ) => ReturnType<typeof supabase.auth.signUp>;
   signOut: () => ReturnType<typeof supabase.auth.signOut>;
   signInWithGoogle: () => ReturnType<typeof supabase.auth.signInWithOAuth>;

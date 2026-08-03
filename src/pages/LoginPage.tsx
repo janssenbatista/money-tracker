@@ -217,7 +217,7 @@ export function LoginPage() {
               cursor: 'pointer',
               fontWeight: 'bold',
             }}
-            onClick={() => navigate('')}
+            onClick={() => navigate('/register')}
           >
             Cadastre-se
           </Text>

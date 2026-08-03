@@ -30,7 +30,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     loading,
     signIn: (email, password) =>
       supabase.auth.signInWithPassword({ email, password }),
-    signUp: (email, password) => supabase.auth.signUp({ email, password }),
+    signUp: (email, password, name) =>
+      supabase.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: name } },
+      }),
     signOut: () => supabase.auth.signOut(),
     signInWithGoogle: () =>
       supabase.auth.signInWithOAuth({
