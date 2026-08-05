@@ -25,3 +25,4 @@ pnpm*
 *.sw?
 
 .env
+supabase/snippets
