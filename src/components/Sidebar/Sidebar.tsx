@@ -1,4 +1,4 @@
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard,
   ArrowLeftRight,
@@ -9,6 +9,7 @@ import {
   LogOut,
   DollarSign,
   X,
+  CircleUser,
 } from 'lucide-react';
 import { Box, Flex, Text, Separator } from '@radix-ui/themes';
 import { useAuth } from '@/hooks/useAuth';
@@ -29,8 +30,7 @@ const navItems = [
 ];
 
 export function Sidebar({ open, onClose }: SidebarProps) {
-  const { signOut } = useAuth();
-  const location = useLocation();
+  const { user, signOut } = useAuth();
 
   return (
     <>
@@ -92,6 +92,13 @@ export function Sidebar({ open, onClose }: SidebarProps) {
             ))}
           </ul>
         </nav>
+
+        <Flex align="start" gap="2" ml="4" mb="2">
+          <CircleUser size={22} strokeWidth={1.8} />
+          <Text size="3" weight="medium">
+            {user?.email}
+          </Text>
+        </Flex>
 
         {/* Footer */}
         <Box pb="2">
